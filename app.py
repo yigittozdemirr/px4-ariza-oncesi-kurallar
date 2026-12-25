@@ -146,9 +146,10 @@ def kayit_hazir(yol, indir):
             durum = indir()
         except SystemExit as e:  # sunucu erisimi reddetti
             durum = e.code
-    if not yol.exists():
-        st.error(f"Kayıt indirilemedi ({durum}). İnternet bağlantını kontrol edip yeniden dene.")
-    return yol.exists()
+    if yol.exists():
+        st.rerun()  # "kayıt yok" kutusu ekranda kalmasın
+    st.error(f"Kayıt indirilemedi ({durum}). İnternet bağlantını kontrol edip yeniden dene.")
+    return False
 
 
 def zaman_grafigi(df, baslik_, an):
