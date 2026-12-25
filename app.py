@@ -357,11 +357,11 @@ def sead_sayfasi():
         baslik("Güçlü kurallardan en az biri tetiklendi", "Flight Review kuralları yeniden öğrenilmeden uygulandı (ölçek %0–100)")
         st.markdown("".join(cubuk(tr.get(c, c), 100 * a[c], f"%{100 * a[c]:.0f}") for c in siniflar)
                     + cubuk("Tüm anomaliler", 100 * a["TUM_ARIZA"], f"%{100 * a['TUM_ARIZA']:.0f}")
-                    + cubuk("Normal uçuş (boşa alarm)", 100 * a.iloc[-1], f"%{100 * a.iloc[-1]:.1f}"), unsafe_allow_html=True)
+                    + cubuk("Normal uçuş (boşa alarm)", 100 * a.iloc[-1], f"%{100 * a.iloc[-1]:.1f}".replace(".", ",")), unsafe_allow_html=True)
     with sag, st.container(key="kart_sead_kural"):
-        baslik("UAV-SEAD'de de anlamlı çıkan kurallar (p < 0,05)",
-               "Kurallar da eşikler de değiştirilmedi · turuncu: o anomali sınıfında görülme · mavi çizgi: normal uçuşta")
-        for x in k[k.p < 0.05].itertuples():
+        baslik("UAV-SEAD'de de doğrulanan kurallar (p < 0,0026)",
+               "19 kural denendiği için sınır 0,05 / 19 · kurallar da eşikler de değiştirilmedi · turuncu: o anomali sınıfında görülme · mavi çizgi: normal uçuşta")
+        for x in k[k.p < 0.05 / len(k)].itertuples():
             st.markdown(f'<div class="cb-ust" style="font-size:.9rem;margin-top:6px"><b>{html.escape(x.kural)}</b><span class="s">normal %{100 * x.normal_oran:.0f} · {"p < 0,001" if x.p < 0.001 else f"p = {x.p:.3f}"}</span></div>',
                         unsafe_allow_html=True)
             c1, c2 = st.columns(2)
@@ -387,7 +387,7 @@ def sead_sayfasi():
 b = oku("basari.csv")
 sinif = oku("data/processed/ucuslar.csv").query("elenme.isna()").sinif.value_counts()
 st.markdown(f'<div class="ust"><div class="logo"><div class="kutu">{LOGO}</div><div>Öncül<small>PX4 uçuşlarında arıza öncesi örüntüler · Apriori / FP-Growth</small></div></div>'
-            '<span class="hap">● 1000 gerçek log · UAV-SEAD doğrulamalı</span></div>', unsafe_allow_html=True)
+            '<span class="hap">● 1000 gerçek log · UAV-SEAD ile sınandı</span></div>', unsafe_allow_html=True)
 m = st.columns(4, gap="small")
 for k_, h_ in zip(m, (kpi("İncelenen uçuş", str(sinif.sum()), f"{sinif.ARIZA} arızalı · {sinif.NORMAL} normal"),
                       kpi("Sağlam kural", str(len(GUCLU)), "50 ayrımın en az 25'inde tuttu"),
@@ -395,7 +395,7 @@ for k_, h_ in zip(m, (kpi("İncelenen uçuş", str(sinif.sum()), f"{sinif.ARIZA}
                       kpi("Normalde boşa alarm", f"%{100 * b.yanlis_alarm.mean():.0f}", f"± {100 * b.yanlis_alarm.std():.0f} · 10 sn'lik pencere başına"))):
     k_.markdown(h_, unsafe_allow_html=True)
 st.write("")
-s1, s2, s3 = st.tabs(["Uçuş incele", "Kurallar ve sonuçlar", "UAV-SEAD doğrulaması"])
+s1, s2, s3 = st.tabs(["Uçuş incele", "Kurallar ve sonuçlar", "UAV-SEAD sınaması"])
 with s1:
     ucus_sayfasi()
 with s2:
