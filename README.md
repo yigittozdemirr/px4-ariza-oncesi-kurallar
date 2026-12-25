@@ -14,7 +14,7 @@ Arıza anları otomatik kurallarla belirlendi, uzman kontrolünden geçmedi. Yan
 
 ## Kurulum
 
-Python 3.12 gerekir. Komutlar Windows içindir; Linux ve macOS'ta `.venv\Scripts\` yerine `.venv/bin/` yazılır.
+Python 3.12 gerekir. Git kurulu değilse depo sayfasındaki Code → Download ZIP ile de indirilebilir. Komutlar Windows içindir; Linux ve macOS'ta `.venv\Scripts\` yerine `.venv/bin/` yazılır.
 
 ```
 git clone https://github.com/yigittozdemirr/px4-ariza-oncesi-kurallar
