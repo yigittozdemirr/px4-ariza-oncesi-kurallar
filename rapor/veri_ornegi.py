@@ -18,6 +18,7 @@ V = KOK / "data/processed"
 sys.path.insert(0, str(KOK / "src"))
 K = importlib.import_module("04_kurallar")
 SEAD = importlib.import_module("05_uavsead_indir")
+sys.stdout.reconfigure(encoding="utf-8")  # cikti dosyaya yonlendirilirse Turkce harfler hata vermesin
 
 u0 = pd.read_csv(V / "ucuslar.csv", dtype={"surum": str})  # "1.10" sayiya donup 1.1 olmasin
 u = u0[u0.elenme.isna()][["log_id", "grup", "surum", "sys_hw", "ucus_sn", "irtifa_m", "sinif", "ariza_turu", "failsafe_nedeni", "ariza_ani", "oncesi_sn"]]

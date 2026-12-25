@@ -132,6 +132,7 @@ def test():
 if __name__ == "__main__":
     if "--test" in sys.argv:
         sys.exit(test())
+    sys.stdout.reconfigure(encoding="utf-8")  # cikti dosyaya yonlendirilirse Turkce harfler hata vermesin
     pd.set_option("display.width", 220, "display.max_colwidth", 60)
     p = pd.read_csv(KOK / "data/processed/pencereler.csv", dtype={"surum": str})
     p = p[p.ariza_turu != "KULLANICI"].reset_index(drop=True)
