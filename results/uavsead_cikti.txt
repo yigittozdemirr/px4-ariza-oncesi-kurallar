@@ -1,0 +1,118 @@
+618 log; elenenler:
+rol   uzman              elenme                      
+test  Altitude           arizadan once 11 sn ucus yok    10
+      External Position  arizadan once 11 sn ucus yok    33
+                         irtifa degismemis                3
+                         ucus cok kisa                    3
+                         uzman araligi yok                1
+      Global Position    arizadan once 11 sn ucus yok     9
+      Mechanical         arizadan once 11 sn ucus yok     6
+      Normal             irtifa degismemis                1
+                         ucus cok kisa                    3
+
+sinanan (log):
+ uzman
+Normal               196
+External Position    156
+Altitude              63
+Mechanical            39
+Global Position       31
+
+bizim otomatik etiket x uzman sinifi (log sayisi):
+ bizim              DEVRILME  FAILSAFE  YOK
+uzman                                     
+Altitude                  1         1   71
+External Position         1        20  175
+Global Position           0         0   40
+Mechanical                1         1   43
+Normal                    0         1  199
+
+=== esik: fr {"titresim": 5.44, "voltaj_cokme": 0.12, "egim": 30.34, "tutum_hatasi": 10.66, "alcalma": 1.04, "motor_fark": 0.22}
+                                     kural  fr_lift  normal_oran  ariza_oran  oran_kat      p  p_olculen  p_gun  Altitude  External Position  Global Position  Mechanical  gecen_tekrar
+                              EGIM_YUKSEK   1.7353       0.0000      0.0035       inf 0.5959     0.5959 0.9500    0.0000             0.0064           0.0000      0.0000             0
+      HIZLI_ALCALMA + TUTUM_HATASI_YUKSEK   2.5048       0.0051      0.0000    0.0000 1.0000     1.0000 1.0000    0.0000             0.0000           0.0000      0.0000             0
+                      TUTUM_HATASI_YUKSEK   1.7662       0.0102      0.0173    1.6955 0.4100     0.4064 0.9000    0.0000             0.0192           0.0000      0.0513             0
+    EKF_HIZ_SUPHELI + EKF_MANYETO_SUPHELI   2.8054       0.0000      0.0035       inf 0.5959     0.8667 0.7692    0.0000             0.0064           0.0000      0.0000             0
+                          EKF_HIZ_SUPHELI   2.0805       0.0000      0.0104       inf 0.2107     0.6286 0.3077    0.0000             0.0192           0.0000      0.0000             0
+                            HIZLI_ALCALMA   1.7353       0.0102      0.0173    1.6955 0.4100     0.4100 0.7926    0.0000             0.0192           0.0645      0.0000             0
+                EGIM_YUKSEK + MOD_DEGISTI   2.4739       0.0000      0.0000       NaN 1.0000     1.0000 1.0000    0.0000             0.0000           0.0000      0.0000             0
+      EKF_MANYETO_SUPHELI + HIZLI_ALCALMA   2.4184       0.0000      0.0104       inf 0.2107     0.2010 0.8125    0.0000             0.0064           0.0645      0.0000             0
+        MOD_DEGISTI + TUTUM_HATASI_YUKSEK   2.3033       0.0051      0.0035    0.6782 0.8372     0.8358 0.8333    0.0000             0.0064           0.0000      0.0000             0
+              EGIM_YUKSEK + HIZLI_ALCALMA   2.2851       0.0000      0.0000       NaN 1.0000     1.0000 1.0000    0.0000             0.0000           0.0000      0.0000             0
+                              MOTOR_DOYUM   2.0494       0.0357      0.1557    4.3599 0.0000     0.0000 0.0002    0.0794             0.0513           0.2258      0.6410             1
+                              MOD_DEGISTI   1.6160       0.1480      0.1903    1.2862 0.1382     0.1382 0.0063    0.1429             0.2564           0.1613      0.0256             0
+                        EKF_KONUM_SUPHELI   2.5048       0.0561      0.1522    2.7128 0.0006     0.0003 0.0015    0.0000             0.2628           0.0645      0.0256             1
+        EGIM_YUKSEK + EKF_MANYETO_SUPHELI   2.5382       0.0000      0.0000       NaN 1.0000     1.0000 1.0000    0.0000             0.0000           0.0000      0.0000             0
+            EGIM_YUKSEK + EKF_HIZ_SUPHELI   2.6718       0.0000      0.0000       NaN 1.0000     1.0000 1.0000    0.0000             0.0000           0.0000      0.0000             0
+          EKF_HIZ_SUPHELI + HIZLI_ALCALMA   2.4184       0.0000      0.0000       NaN 1.0000     1.0000 1.0000    0.0000             0.0000           0.0000      0.0000             0
+                      EKF_MANYETO_SUPHELI   1.6136       0.0357      0.1246    3.4879 0.0004     0.0002 0.0531    0.0159             0.1731           0.1613      0.0769             1
+        MOTOR_DOYUM + TUTUM_HATASI_YUKSEK   2.5048       0.0000      0.0000       NaN 1.0000     1.0000 1.0000    0.0000             0.0000           0.0000      0.0000             0
+EKF_MANYETO_SUPHELI + TUTUM_HATASI_YUKSEK   2.2662       0.0051      0.0035    0.6782 0.8372     0.8282 1.0000    0.0000             0.0000           0.0000      0.0256             0
+
+alarm kumesi (FR lift >= 2):
+ Altitude                                0.079
+External Position                       0.321
+Global Position                         0.290
+Mechanical                              0.692
+TUM_ARIZA                               0.315
+YANLIS_ALARM (tum normal pencereler)    0.069
+
+=== esik: sead {"titresim": 2.55, "voltaj_cokme": 0.08, "egim": 8.27, "tutum_hatasi": 3.98, "alcalma": 0.55, "motor_fark": 0.14}
+                                     kural  fr_lift  normal_oran  ariza_oran  oran_kat      p  p_olculen  p_gun  Altitude  External Position  Global Position  Mechanical  gecen_tekrar
+                              EGIM_YUKSEK   1.7353       0.1044      0.2622    2.5119 0.0000     0.0000 0.1210    0.1457             0.3985           0.0639      0.0631            50
+      HIZLI_ALCALMA + TUTUM_HATASI_YUKSEK   2.5048       0.0263      0.0465    1.7665 0.1890     0.1849 0.5926    0.0000             0.0721           0.0323      0.0308             0
+                      TUTUM_HATASI_YUKSEK   1.7662       0.1081      0.2143    1.9827 0.0013     0.0011 0.1720    0.1292             0.3191           0.0323      0.0769            37
+    EKF_HIZ_SUPHELI + EKF_MANYETO_SUPHELI   2.8054       0.0000      0.0035       inf 0.5959     0.8667 0.7692    0.0000             0.0064           0.0000      0.0000             0
+                          EKF_HIZ_SUPHELI   2.0805       0.0000      0.0104       inf 0.2107     0.6286 0.3077    0.0000             0.0192           0.0000      0.0000             0
+                            HIZLI_ALCALMA   1.7353       0.1046      0.1608    1.5377 0.0490     0.0490 0.1357    0.0505             0.2358           0.1716      0.0308             0
+                EGIM_YUKSEK + MOD_DEGISTI   2.4739       0.0398      0.0772    1.9390 0.0773     0.0773 0.1144    0.0746             0.1064           0.0323      0.0000             0
+      EKF_MANYETO_SUPHELI + HIZLI_ALCALMA   2.4184       0.0102      0.0224    2.1974 0.3051     0.2862 0.6920    0.0000             0.0200           0.1084      0.0000             0
+        MOD_DEGISTI + TUTUM_HATASI_YUKSEK   2.3033       0.0464      0.0588    1.2670 0.3436     0.3370 0.6146    0.0270             0.0917           0.0323      0.0000             0
+              EGIM_YUKSEK + HIZLI_ALCALMA   2.2851       0.0334      0.0612    1.8334 0.1343     0.1343 0.7241    0.0016             0.0999           0.0432      0.0169             0
+                              MOTOR_DOYUM   2.0494       0.0357      0.1557    4.3599 0.0000     0.0000 0.0002    0.0794             0.0513           0.2258      0.6410            50
+                              MOD_DEGISTI   1.6160       0.1480      0.1903    1.2862 0.1382     0.1382 0.0063    0.1429             0.2564           0.1613      0.0256             0
+                        EKF_KONUM_SUPHELI   2.5048       0.0561      0.1522    2.7128 0.0006     0.0003 0.0015    0.0000             0.2628           0.0645      0.0256            50
+        EGIM_YUKSEK + EKF_MANYETO_SUPHELI   2.5382       0.0096      0.0572    5.9667 0.0067     0.0053 0.1849    0.0000             0.0869           0.0639      0.0256             7
+            EGIM_YUKSEK + EKF_HIZ_SUPHELI   2.6718       0.0000      0.0104       inf 0.2107     0.6286 0.3077    0.0000             0.0192           0.0000      0.0000             0
+          EKF_HIZ_SUPHELI + HIZLI_ALCALMA   2.4184       0.0000      0.0035       inf 0.5959     0.8667 0.6667    0.0000             0.0064           0.0000      0.0000             0
+                      EKF_MANYETO_SUPHELI   1.6136       0.0357      0.1246    3.4879 0.0004     0.0002 0.0531    0.0159             0.1731           0.1613      0.0769            50
+        MOTOR_DOYUM + TUTUM_HATASI_YUKSEK   2.5048       0.0004      0.0069   16.9550 0.3546     0.3545 0.3333    0.0000             0.0064           0.0323      0.0000             0
+EKF_MANYETO_SUPHELI + TUTUM_HATASI_YUKSEK   2.2662       0.0066      0.0426    6.4273 0.0109     0.0088 0.3062    0.0000             0.0662           0.0323      0.0256             0
+
+alarm kumesi (FR lift >= 2):
+ Altitude                                0.154
+External Position                       0.467
+Global Position                         0.290
+Mechanical                              0.697
+TUM_ARIZA                               0.411
+YANLIS_ALARM (tum normal pencereler)    0.099
+
+=== esik: ayri {"titresim": 1.23, "voltaj_cokme": 0.07, "egim": 3.45, "tutum_hatasi": 1.57, "alcalma": 0.24, "motor_fark": 0.1}
+                                     kural  fr_lift  normal_oran  ariza_oran  oran_kat      p  p_olculen  p_gun  Altitude  External Position  Global Position  Mechanical  gecen_tekrar
+                              EGIM_YUKSEK   1.7353       0.3571      0.5606    1.5696 0.0000     0.0000 0.5558    0.4286             0.7500           0.1935      0.3077             1
+      HIZLI_ALCALMA + TUTUM_HATASI_YUKSEK   2.5048       0.1837      0.3737    2.0346 0.0000     0.0000 0.2458    0.2381             0.5449           0.1290      0.1026             1
+                      TUTUM_HATASI_YUKSEK   1.7662       0.3571      0.5260    1.4727 0.0002     0.0001 0.6210    0.4286             0.7115           0.2258      0.1795             1
+    EKF_HIZ_SUPHELI + EKF_MANYETO_SUPHELI   2.8054       0.0000      0.0035       inf 0.5959     0.8667 0.7692    0.0000             0.0064           0.0000      0.0000             0
+                          EKF_HIZ_SUPHELI   2.0805       0.0000      0.0104       inf 0.2107     0.6286 0.3077    0.0000             0.0192           0.0000      0.0000             0
+                            HIZLI_ALCALMA   1.7353       0.3010      0.4810    1.5978 0.0000     0.0000 0.0912    0.3333             0.6346           0.2581      0.2821             1
+                EGIM_YUKSEK + MOD_DEGISTI   2.4739       0.0765      0.1315    1.7181 0.0378     0.0378 0.1183    0.0794             0.2051           0.0323      0.0000             0
+      EKF_MANYETO_SUPHELI + HIZLI_ALCALMA   2.4184       0.0153      0.0900    5.8777 0.0003     0.0002 0.0865    0.0000             0.1282           0.1290      0.0513             1
+        MOD_DEGISTI + TUTUM_HATASI_YUKSEK   2.3033       0.0918      0.1315    1.4318 0.1151     0.1099 0.2256    0.0794             0.1923           0.0645      0.0256             0
+              EGIM_YUKSEK + HIZLI_ALCALMA   2.2851       0.1837      0.3737    2.0346 0.0000     0.0000 0.1403    0.2222             0.5641           0.0968      0.0769             1
+                              MOTOR_DOYUM   2.0494       0.0357      0.1557    4.3599 0.0000     0.0000 0.0002    0.0794             0.0513           0.2258      0.6410             1
+                              MOD_DEGISTI   1.6160       0.1480      0.1903    1.2862 0.1382     0.1382 0.0063    0.1429             0.2564           0.1613      0.0256             0
+                        EKF_KONUM_SUPHELI   2.5048       0.0561      0.1522    2.7128 0.0006     0.0003 0.0015    0.0000             0.2628           0.0645      0.0256             1
+        EGIM_YUKSEK + EKF_MANYETO_SUPHELI   2.5382       0.0306      0.1003    3.2780 0.0022     0.0015 0.0625    0.0000             0.1538           0.1290      0.0256             1
+            EGIM_YUKSEK + EKF_HIZ_SUPHELI   2.6718       0.0000      0.0104       inf 0.2107     0.6286 0.3077    0.0000             0.0192           0.0000      0.0000             0
+          EKF_HIZ_SUPHELI + HIZLI_ALCALMA   2.4184       0.0000      0.0104       inf 0.2107     0.6286 0.3077    0.0000             0.0192           0.0000      0.0000             0
+                      EKF_MANYETO_SUPHELI   1.6136       0.0357      0.1246    3.4879 0.0004     0.0002 0.0531    0.0159             0.1731           0.1613      0.0769             1
+        MOTOR_DOYUM + TUTUM_HATASI_YUKSEK   2.5048       0.0153      0.0277    1.8085 0.2841     0.2840 0.6354    0.0000             0.0192           0.0645      0.0769             0
+EKF_MANYETO_SUPHELI + TUTUM_HATASI_YUKSEK   2.2662       0.0204      0.1038    5.0865 0.0002     0.0001 0.0313    0.0000             0.1474           0.1613      0.0513             1
+
+alarm kumesi (FR lift >= 2):
+ Altitude                                0.365
+External Position                       0.705
+Global Position                         0.323
+Mechanical                              0.718
+TUM_ARIZA                               0.592
+YANLIS_ALARM (tum normal pencereler)    0.197

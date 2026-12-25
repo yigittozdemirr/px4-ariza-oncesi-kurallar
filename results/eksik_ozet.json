@@ -1,0 +1,67 @@
+{
+ "yeni_kararli": [
+  "EKF_KONUM_SUPHELI + EKF_MANYETO_SUPHELI",
+  "EKF_HIZ_SUPHELI + EKF_MANYETO_SUPHELI + HIZLI_ALCALMA",
+  "EKF_HIZ_SUPHELI + EKF_KONUM_SUPHELI",
+  "EKF_MANYETO_SUPHELI + MOD_DEGISTI"
+ ],
+ "kararli_oge": [
+  "EGIM_YUKSEK",
+  "EGIM_YUKSEK + EKF_HIZ_SUPHELI",
+  "EGIM_YUKSEK + EKF_MANYETO_SUPHELI",
+  "EGIM_YUKSEK + HIZLI_ALCALMA",
+  "EGIM_YUKSEK + MOD_DEGISTI",
+  "EKF_HIZ_SUPHELI",
+  "EKF_HIZ_SUPHELI + EKF_MANYETO_SUPHELI",
+  "EKF_HIZ_SUPHELI + HIZLI_ALCALMA",
+  "EKF_KONUM_SUPHELI",
+  "EKF_MANYETO_SUPHELI",
+  "EKF_MANYETO_SUPHELI + HIZLI_ALCALMA",
+  "EKF_MANYETO_SUPHELI + TUTUM_HATASI_YUKSEK",
+  "HIZLI_ALCALMA",
+  "HIZLI_ALCALMA + TUTUM_HATASI_YUKSEK",
+  "MOD_DEGISTI",
+  "MOD_DEGISTI + TUTUM_HATASI_YUKSEK",
+  "MOTOR_DOYUM",
+  "MOTOR_DOYUM + TUTUM_HATASI_YUKSEK",
+  "TUTUM_HATASI_YUKSEK"
+ ],
+ "basari": {
+  "tum": {
+   "yakalanan_ariza": 0.4550722991596679,
+   "yanlis_alarm": 0.17874792939321738,
+   "kesinlik": 0.514770120888309,
+   "f1": 0.4800566549903064
+  },
+  "olculen": {
+   "yakalanan_ariza": 0.4591305573374143,
+   "yanlis_alarm": 0.18444253367022084,
+   "kesinlik": 0.5029977220329979,
+   "f1": 0.4772029784190046
+  }
+ },
+ "alarm": {
+  "ARIZA eksik": 0.40895969565110013,
+  "ARIZA tam": 0.4894907302869387,
+  "NORMAL eksik": 0.16515701695665108,
+  "NORMAL tam": 0.18563590616505452
+ },
+ "tam_pencere": {
+  "ARIZA": 122,
+  "NORMAL": 273
+ },
+ "ekf_hiz_kaynak_yok": {
+  "gecersiz": [
+   133,
+   142
+  ],
+  "olculdu": [
+   10,
+   549
+  ]
+ },
+ "yonelim_bosluk_1sn": {
+  "ARIZA": 6,
+  "NORMAL": 6
+ }
+}

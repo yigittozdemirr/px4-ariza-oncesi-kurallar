@@ -1,0 +1,11 @@
+# Python 3.12 ile denendi
+pyulog==1.4.0
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+mlxtend==0.25.0
+matplotlib==3.11.2
+streamlit==1.68.0
+altair==6.4.0
+openpyxl==3.1.5

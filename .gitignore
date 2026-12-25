@@ -1,0 +1,6 @@
+# ham ucus kayitlari (~24 GB), kaynagindan indirilir
+data/raw/
+data/processed/indirme.log
+.venv/
+__pycache__/
+.ipynb_checkpoints/
