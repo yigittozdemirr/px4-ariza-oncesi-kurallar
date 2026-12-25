@@ -2,6 +2,8 @@
 
 Gerçek PX4 uçuş kayıtlarında, arızadan önceki 10 saniyede hangi olay ve sensör durumlarının birlikte görüldüğünü birliktelik kuralı madenciliğiyle (Apriori, FP-Growth) arayan ders projesi (YZM387 Veri Madenciliği ve Bilgi Keşfi). Tablo, şekil ve bölüm numaraları proje raporuna aittir.
 
+Arıza anları otomatik kurallarla belirlendi, uzman kontrolünden geçmedi. Yanlış alarm oranı yüksek olduğundan kurallar uçuş sırasında uyarı sistemi olarak kullanılamaz.
+
 | Aranan | Yeri |
 |---|---|
 | Python betikleri | [`src/`](src), [`rapor/`](rapor) |
@@ -27,22 +29,22 @@ python -m venv .venv
 .venv\Scripts\streamlit run app.py
 ```
 
-Tarayıcıda http://localhost:8501 açılır. Ham kayıtlar depoda olmadığı için arayüz, seçilen uçuşun kaydını "Bu kaydı indir" düğmesiyle kaynağından indirir (genelde 2–50 MB). Kural ve sonuç sekmeleri indirme gerektirmez.
+Tarayıcıda http://localhost:8501 açılır. Ham kayıtlar depoda olmadığı için arayüz, seçilen uçuşun kaydını "Bu kaydı indir" düğmesiyle kaynağından indirir (çoğu 2–50 MB). Kural ve sonuç sekmeleri indirme gerektirmez.
 
 ## Sonuçları yeniden üretme
 
 ### Ham kayıt gerekmeden
 
-Pencere tabloları depoda olduğundan aşağıdaki adımlar doğrudan çalışır ve `results/` klasörünü yeniden yazar. Rastgele seçimlerde tohum sabittir; yalnız Apriori ve FP-Growth süreleri bilgisayara göre değişir. Süreler 8 çekirdekli bir dizüstü bilgisayarda ölçüldü.
+Pencere tabloları depoda olduğundan aşağıdaki adımlar doğrudan çalışır ve `results/` klasörünü yeniden yazar. Rastgele seçimlerde tohum sabittir; yalnız Apriori ve FP-Growth süreleri bilgisayara göre değişir. Süreler 10 çekirdekli bir bilgisayarda ölçüldü ve yaklaşıktır.
 
 | Sıra | Komut (`.venv\Scripts\python` ile) | Süre | Ürettiği sonuç |
 |---|---|---|---|
-| 1 | `src/04_kurallar.py` | SURE04 | kurallar, 50 ayrımda sınama, Apriori / FP-Growth karşılaştırması |
-| 2 | `src/07_saglamlik.py` | SURE07 | arıza türü, zaman, aynı uçuş, ayar ve sınıflandırıcı karşılaştırmaları |
-| 3 | `src/09_eksik_olcum.py` | SURE09 | eksik ölçümlerin payı, nedenleri ve kurallara etkisi |
-| 4 | `src/06_uavsead_sina.py --tablo` | SURE06 | UAV-SEAD ile dış sınama ve eşik uyarlaması |
-| 5 | `rapor/sekiller.py` | SURESEK | şekiller (tek bir örnek kaydı, 1,8 MB, indirir) |
-| 6 | `rapor/veri_ornegi.py` | SUREVERI | Excel veri tabloları ve uçuş kimlikleri |
+| 1 | `src/04_kurallar.py` | 20 sn | kurallar, 50 ayrımda sınama, Apriori / FP-Growth karşılaştırması |
+| 2 | `src/07_saglamlik.py` | 2 dk | arıza türü, zaman, aynı uçuş, ayar ve sınıflandırıcı karşılaştırmaları |
+| 3 | `src/09_eksik_olcum.py` | 30 sn | eksik ölçümlerin payı, nedenleri ve kurallara etkisi |
+| 4 | `src/06_uavsead_sina.py --tablo` | 20 sn | UAV-SEAD ile dış sınama ve eşik uyarlaması |
+| 5 | `rapor/sekiller.py` | 10 sn | şekiller (tek bir örnek kaydı, 1,8 MB, indirir) |
+| 6 | `rapor/veri_ornegi.py` | 10 sn | Excel veri tabloları ve uçuş kimlikleri |
 
 `02`, `06`, `07`, `08` ve `09` numaralı betiklerin küçük kendi kendini denetleme testleri vardır: `python src/09_eksik_olcum.py --test`.
 
@@ -63,7 +65,7 @@ Yaklaşık 24 GB indirir. Sunucuyu yormamak için istekler arasında beklenir, b
 
 ## Uçuş kimlikleri
 
-`data/ucus_kimlikleri.csv` seçilen 1000 Flight Review ve 619 UAV-SEAD kaydını listeler: `kaynak`, `kimlik`, `etiket`, `kullanim` (kural çıkarımı, dış sınama, eşik uyarlaması, kullanılmadı ya da elenme nedeni) ve `indirme` bağlantısı.
+`data/ucus_kimlikleri.csv` seçilen 1000 Flight Review ve 619 UAV-SEAD kaydını listeler: `kaynak`, `kimlik`, `etiket`, `kullanim` (kural çıkarımı, dış sınama, eşik uyarlaması, kullanılmadı ya da elenme nedeni) ve `indirme` bağlantısı. UAV-SEAD kayıtlarından biri (`2019-03-04/08_04_13`) kaynağında boş olduğu için indirilemedi.
 
 ## Eksik ölçüm ile normal ölçüm
 
@@ -107,9 +109,9 @@ Yaklaşık 24 GB indirir. Sunucuyu yormamak için istekler arasında beklenir, b
 | `sinif`, `ariza_turu`, `failsafe_nedeni` | ARIZA / NORMAL; devrilme, failsafe ya da yalnız kullanıcı etiketi; failsafe'in nedeni |
 | `bas`, `sira`, `ucus_ici_sn` | pencerenin başladığı an (sn), uçuştaki sırası (kural çıkarımında `sira` = 0), kalkıştan sonra geçen süre |
 | `egim`, `tutum_hatasi`, `alcalma` | en büyük eğim (°), tutum hatasının 95. yüzdeliği (°), en büyük alçalma hızı (m/sn) |
-| `titresim`, `motor_fark`, `motor_doyum` | dik ivmenin yarım saniyelik standart sapması (m/sn²), motorlar arası en büyük komut farkı, bir motorun tam güce dayandığı örneklerin payı |
+| `titresim`, `motor_fark`, `motor_doyum` | dik ivmenin yarım saniyelik standart sapmalarının ortancası (m/sn²), motorların ortalama komutları arasındaki en büyük fark (0–1), en az bir motorun %95 ve üzeri komut aldığı örneklerin payı |
 | `ekf_hiz`, `ekf_konum`, `ekf_irtifa`, `ekf_manyeto` | en büyük EKF test oranı (1'i aşan ölçüm reddedilir) |
-| `gps_uydu`, `gps_eph`, `gps_fix`, `konum_gecersiz` | en az uydu sayısı, en büyük yatay hata (m), en düşük çözüm türü, konum geçersiz mi |
+| `gps_uydu`, `gps_eph`, `gps_fix`, `konum_gecersiz` | en az uydu sayısı, en büyük yatay hata kestirimi (m), en düşük çözüm türü, yatay konum pencerede geçersiz oldu mu |
 | `batarya_uyari`, `voltaj_cokme`, `cpu` | en yüksek batarya uyarısı, voltaj düşüşü (oran), en büyük işlemci yükü (oran) |
 | `mod`, `mod_degisti`, `MSJ_*` | pencere sonundaki uçuş modu, mod değişti mi, konuya göre uyarı mesajı var mı |
 
