@@ -158,16 +158,16 @@ def zaman_grafigi(df, baslik_, an):
     dolgu = taban.mark_area(opacity=1, color=alt.Gradient(gradient="linear", x1=0, x2=0, y1=1, y2=0, stops=[
         alt.GradientStop(color="rgba(217,212,204,0)", offset=0), alt.GradientStop(color="rgba(217,212,204,.18)", offset=1)]))
     g = dolgu + taban.mark_line(strokeWidth=2, color=CIZGI)
-    return (g + an if an is not None else g).properties(height=170)
+    return (g + an if an is not None else g).properties(height=170, padding={"left": 5, "top": 16, "right": 5, "bottom": 5})
 
 
-def an_cizgisi(anlar, boya=KIRMIZI, yazi=True):
+def an_cizgisi(anlar, boya=KIRMIZI, yazi=True, sola=False):
     if not anlar:
         return None
     d = pd.DataFrame(anlar, columns=["t", "ad"])
     c = alt.Chart(d).encode(x="t:Q", tooltip=["ad", alt.Tooltip("t:Q", format=".1f")])
     cizgi = c.mark_rule(strokeDash=[5, 3], strokeWidth=2, color=boya)
-    return cizgi + c.mark_text(align="left", dx=5, baseline="top", y=2, color=boya, fontWeight="bold").encode(text="ad") if yazi else cizgi
+    return cizgi + c.mark_text(align="right" if sola else "left", dx=-5 if sola else 5, baseline="bottom", y=-2, color=boya, fontWeight="bold").encode(text="ad") if yazi else cizgi
 
 
 def ucus_sayfasi():
@@ -254,8 +254,8 @@ def ucus_sayfasi():
                 if len(k) > 6:
                     st.caption(f"+{len(k) - 6} kural daha (zaman çizelgesinde)")
     with sag:
-        an = an_cizgisi(anlar)
         for ad, df in sinyal.items():
+            an = an_cizgisi(anlar, sola=bool(anlar) and 2 * anlar[0][0] > df.t.max())  # yazi grafigin disina tasmasin
             with st.container(key=f"kart_{ad[:3]}"):
                 baslik(ad.split(" (")[0], "kırmızı kesikli çizgi: arıza anı")
                 ciz(zaman_grafigi(df, ad, an))

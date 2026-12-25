@@ -52,14 +52,14 @@ Pencere tabloları depoda olduğundan aşağıdaki adımlar doğrudan çalışı
 
 Yaklaşık 24 GB indirir. Sunucuyu yormamak için istekler arasında beklenir, bu yüzden indirme saatler sürer; yarıda kalırsa kaldığı yerden devam eder.
 
-| Sıra | Komut | Yaptığı iş |
-|---|---|---|
-| 1 | `src/01_sec_indir.py` | `data/processed/secilen_loglar.csv` içindeki 1000 kaydı indirir |
-| 2 | `src/02_temizle_etiketle.py` | uçmamış kayıtları eler, arıza anını bulur |
-| 3 | `src/03_pencereler.py` | 10 saniyelik pencereleri ve ölçümleri çıkarır |
-| 4 | `src/08_etiket_denetimi.py` | devrilme etiketlerini denetler |
-| 5 | `src/05_uavsead_indir.py` | UAV-SEAD kayıtlarını seçer ve indirir |
-| 6 | `src/06_uavsead_sina.py` | UAV-SEAD pencerelerini çıkarır ve kuralları sınar (önce `04` çalışmış olmalı) |
+| Sıra | Komut | Süre | Yaptığı iş |
+|---|---|---|---|
+| 1 | `src/01_sec_indir.py` | saatler | `data/processed/secilen_loglar.csv` içindeki 1000 kaydı indirir |
+| 2 | `src/02_temizle_etiketle.py` | 3 dk | uçmamış kayıtları eler, arıza anını bulur |
+| 3 | `src/03_pencereler.py` | 4 dk | 10 saniyelik pencereleri ve ölçümleri çıkarır |
+| 4 | `src/08_etiket_denetimi.py` | 4 dk | devrilme etiketlerini denetler |
+| 5 | `src/05_uavsead_indir.py` | internete bağlı | UAV-SEAD kayıtlarını seçer ve indirir |
+| 6 | `src/06_uavsead_sina.py` | 2 dk | UAV-SEAD pencerelerini çıkarır ve kuralları sınar (önce `04` çalışmış olmalı) |
 
 `09_eksik_olcum.py` eksiklik nedenlerini `data/processed/eksik_neden.csv` dosyasından okur; dosya silinirse ham kayıtlardan yeniden üretir.
 
